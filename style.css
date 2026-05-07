@@ -1,0 +1,283 @@
+/* Aplicando reset no css padrão */
+* {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Roboto', sans-serif;
+  text-decoration: none;
+  outline: 0;
+  border: none;
+  overflow-x: hidden;
+}
+
+html {
+  scrollbar-width: 25px;
+  scroll-behavior: smooth;
+  scroll-padding-top: 25px;
+}
+
+:root {
+  --bg-form: #FFF;
+  --text-color: #000;
+  --bg-button: #0056FB;
+  --bg-img-description-wrapper: #0056FB;
+  --border-radius: 5px;
+}
+
+body {
+  background-color: var(--bg-form);
+  color: var(--text-color);
+}
+
+main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+article, aside {
+  flex: 1 1 50%;
+}
+
+article {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: left;
+  gap: 2.5rem;
+  overflow: hidden;
+}
+
+article h1 {
+  font-size: 32px;
+  font-weight: bold;
+  line-height: 50px;
+  letter-spacing: 2px;
+    margin-right: 20%; 
+  margin-bottom: -3%;   
+}
+
+article form {
+  display: flex;
+  flex-direction: column;
+  width: 47%;
+  gap: 1.9rem;
+  background-color: transparent;
+  padding-top: 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+article form input,
+article form button {
+  border: 1px solid var(--text-color);
+  border-radius: var(--border-radius);
+  padding: 10px;
+  color: var(--text-color);
+  width: 100%;
+  font-size: 14px;
+}
+
+input::placeholder {
+  color: var(--text-color);
+  font-style: italic;
+  font-size: 12px;
+}
+
+article form label {
+  display: flex;
+  text-align: left;
+  cursor: pointer;
+}
+
+article form input[type="checkbox"] {
+  width: 12px;
+  height: 12px;
+  margin: 0 5px;
+  align-self: center;
+  accent-color: var(--bg-button);
+  cursor: pointer;
+}
+
+article form button {
+  background-color: var(--bg-button);
+  color: var(--bg-form);
+  cursor: pointer;
+  border: none;
+  opacity: .8;
+  transition: .5s ease-in-out;
+  z-index: 1;
+}
+
+article form button:hover {
+  transform: translateY(-1px);
+  opacity: 1;
+}
+
+article p {
+  text-align: left;
+  font-size: 15px;
+  margin-top: -3rem;  
+}
+
+article p a {
+  color: var(--text-color);
+  cursor: pointer;
+  z-index: 1;
+}
+
+.btn-wrapper {
+  position: relative;
+  height: 4.5rem;
+  overflow: hidden;
+  z-index: 1;
+}
+
+article form .btn-wrapper img {
+  position: absolute;
+  bottom: 2%;
+  right: -2%;
+  opacity: .3;
+  z-index: -1;
+}
+
+article form::before {
+  content: '';
+  position: absolute;
+  background-image: url("./assets/code.svg");
+  background-size: 90px;
+  background-repeat: no-repeat;
+  z-index: -1;
+  width: 90px;
+  height: 90px;
+  opacity: .3;
+  top: -18px;
+  left: -9px;
+}
+
+/* CSS Container da Imagem + descrição */
+aside {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  text-align: left;
+  background-color: var(--bg-img-description-wrapper);
+  color: var(--bg-form);
+  width: 100%; /* Ou flex: 1;*/
+  height: 100vh;
+}
+
+aside .img-wrapper,
+aside .text-wrapper {
+  width: 80%;
+  margin-left: 12%;
+}
+
+aside .img-wrapper {
+  margin-top: 1.7rem;
+}
+
+aside .img-wrappe img {
+  width: 100%;
+}
+
+aside .text-wrapper {
+  margin-bottom: 4.4rem;
+}
+
+aside .text-wrapper h2 {
+  font-size: 42px;
+  letter-spacing: 1.8px;
+  margin-bottom: 1rem;
+}
+
+aside .text-wrapper p {
+  font-size: 13px;
+  line-height: 22px;
+}
+/* Responsividade */
+@media (max-width: 1333px) {
+  aside .img-wrapper {
+    width: 80%;
+  }
+
+  aside .img-wrapper,
+  aside .text-wrapper {
+    overflow: hidden;
+  }
+  
+  aside .img-wrapper img {
+    width: 80%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .btn-wrapper img {
+    display: none;
+  }
+
+  article h1 {
+    margin: 0;
+  }
+}
+
+@media (max-width: 1000px) {
+  main {
+    flex-direction: column;
+    height: 100%;
+  }
+
+  article, aside {
+    flex: 1;
+    overflow: scroll;
+    padding: 5% 0;
+  }
+
+  article {
+    width: 100%;
+  }
+
+  aside {
+    width: 100%;
+  }
+  
+  aside .img-wrapper,
+  aside .text-wrapper {
+    margin: 2%;
+    width: 100%;
+  }
+
+  article form {
+    width: 80%;
+  }
+  
+  aside .img-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+    justify-content: center;
+  }
+
+  aside .img-wrapper img {
+    width: 80%;
+  }
+
+  aside .text-wrapper {
+    padding: 0 5%;
+    margin-left: 0;
+    margin-right: 0;
+    text-align: center;
+  }
+
+  aside .text-wrapper h2 {
+    font-size: 28px;
+    text-wrap: wrap;
+    text-overflow: ellipsis;
+  }
+}
